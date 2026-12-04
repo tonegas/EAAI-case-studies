@@ -1,0 +1,5 @@
+model: msnn
+set:
+- msnn.centres.ax=3
+fraction: 1.0
+data_ranges: null

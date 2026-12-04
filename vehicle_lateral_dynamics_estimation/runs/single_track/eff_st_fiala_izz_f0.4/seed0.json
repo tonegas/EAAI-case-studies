@@ -1,0 +1,16 @@
+{
+ "variant": "fiala_izz",
+ "params": {
+  "cf": 35.56225529602693,
+  "cr": 142.5250482802887,
+  "mu": 0.9322798848224254,
+  "h": 0.02791529413135756
+ },
+ "optimizer": "BFGS",
+ "starts": 5,
+ "physical": false,
+ "fraction": 0.4,
+ "train_loss": 8.382441834385428,
+ "converged": false,
+ "message": "Desired error not necessarily achieved due to precision loss."
+}

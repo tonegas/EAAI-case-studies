@@ -1,0 +1,5 @@
+model: msnn
+set:
+- val_step=50
+fraction: 0.1
+data_ranges: 0.995

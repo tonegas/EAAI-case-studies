@@ -1,0 +1,15 @@
+{
+ "variant": "linear",
+ "params": {
+  "Caf": 46992.686187421205,
+  "Car": 100217.20988351926,
+  "Izz": 1083.947088611618
+ },
+ "optimizer": "Powell",
+ "starts": 1,
+ "physical": false,
+ "fraction": 1.0,
+ "train_loss": 24.950292509976098,
+ "converged": true,
+ "message": "Optimization terminated successfully."
+}

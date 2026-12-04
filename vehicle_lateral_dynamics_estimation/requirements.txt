@@ -1,0 +1,10 @@
+# Python >= 3.11; the scripts set KERAS_BACKEND=jax
+nnodely[jax]==2.0.0
+keras==3.15.1
+jax==0.12.1
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+requests

@@ -1,0 +1,7 @@
+model: msnn
+set:
+- msnn.symmetric=true
+- msnn.centres.delta=2
+- msnn.symmetric_offsets=false
+fraction: 1.0
+data_ranges: null

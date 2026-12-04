@@ -1,0 +1,5 @@
+model: mlp
+set:
+- val_step=50
+fraction: 0.3
+data_ranges: 0.995

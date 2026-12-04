@@ -1,0 +1,14 @@
+{
+ "variant": "linear_izz",
+ "params": {
+  "Caf": 52967.87352091759,
+  "Car": 124217.0211035525
+ },
+ "optimizer": "BFGS",
+ "starts": 5,
+ "physical": false,
+ "fraction": 1.0,
+ "train_loss": 25.04090712205066,
+ "converged": false,
+ "message": "Desired error not necessarily achieved due to precision loss."
+}

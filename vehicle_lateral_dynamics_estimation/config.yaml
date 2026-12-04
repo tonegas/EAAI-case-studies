@@ -1,0 +1,55 @@
+# Ferrari 250 LM lateral dynamics: data, protocol and nominal settings of the networks of the paper.
+# Any value can be changed from the command line: python train.py msnn --set msnn.past=5 train_horizon=100
+data:
+  train: telemetries/training
+  val: telemetries/validation
+  test: telemetries/test
+  data_info: parameters/data_info.csv   # ranges of delta, vx, ax (MSNN centres, input scaling of MLP and GRU)
+  dt: 0.05                              # [s], 20 Hz
+
+horizon: 500          # rollout length in steps (25 s), in training and test
+train_horizon: null   # training rollout length if different from `horizon` (1 = one-step training)
+test_start: 19        # first test window starts at this row, then every `horizon` rows (16 windows)
+batch_size: 256
+val_step: null        # stride of the validation windows; null = the loader_step of the model
+gains: {yaw_rate: 1.0, yaw_angle: 0.1}  # loss: MSE(yaw rate) + 0.1 MSE(yaw angle)
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+msnn:
+  past: 10                            # P + 1 samples of each input (0.5 s)
+  centres: {delta: 3, vx: 2, ax: 2}   # centres per scheduling variable, uniform over the data_info.csv ranges
+  placement: uniform                  # uniform, or quantile (inner centres at quantiles of the training data)
+  fir: true                           # false: current input samples instead of the FIR filters
+  fir_init: negexp                    # negexp (decaying exponential), zeros or random
+  k_init: 1.0e-5                      # start value of the local-model parameters
+  residual: null                      # hidden units of a residual MLP added to the yaw rate (null: none)
+  symmetric: false                    # true: local models odd in the steering (handling-diagram study)
+  symmetric_offsets: true             # with symmetric: learned steering offset delta0 and yaw-rate bias b
+  method: trapezoidal                 # integration of the yaw angle: trapezoidal or euler
+  loader_step: 2                      # a training window starts every 2 samples
+  phases: [{epochs: 50, lr: 0.1}, {epochs: 10, lr: 1.0e-3}]
+
+mlp:
+  past: 10
+  hidden: [8, 5]
+  normalize: true                     # inputs divided by delta_max, vx_max, ax_max
+  method: trapezoidal
+  loader_step: 1
+  phases: [{epochs: 500, lr: 1.0e-3}, {epochs: 20, lr: 1.0e-3}]
+
+gru:
+  past: 1                             # current input samples only (the memory is the hidden state)
+  hidden: 8
+  method: trapezoidal
+  loader_step: 1
+  phases: [{epochs: 500, lr: 1.0e-3}, {epochs: 20, lr: 1.0e-3}]
+
+hybrid:                               # linear single track (Izz = m Lf Lr) + residual MLP on the yaw acceleration
+  past: 10
+  hidden: 8
+  params: parameters/params.csv
+  caf: 45349.0                        # start values of the cornering stiffnesses [N/rad]
+  car: 94381.0
+  method: trapezoidal
+  loader_step: 1
+  phases: [{epochs: 500, lr: 1.0e-3}, {epochs: 20, lr: 1.0e-3}]

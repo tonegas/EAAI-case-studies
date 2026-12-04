@@ -1,0 +1,5 @@
+model: gru
+set:
+- val_step=50
+fraction: 0.05
+data_ranges: 0.995

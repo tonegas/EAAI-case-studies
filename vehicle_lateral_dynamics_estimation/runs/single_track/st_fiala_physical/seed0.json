@@ -1,0 +1,17 @@
+{
+ "variant": "fiala",
+ "params": {
+  "cf": 37.74930590001305,
+  "cr": 151.58660100868596,
+  "mu": 0.9608007217904232,
+  "h": 0.2,
+  "Izz": 3876.7580091911086
+ },
+ "optimizer": "L-BFGS-B",
+ "starts": 5,
+ "physical": true,
+ "fraction": 1.0,
+ "train_loss": 8.723868559169876,
+ "converged": true,
+ "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+}

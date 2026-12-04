@@ -1,0 +1,6 @@
+model: msnn
+set:
+- msnn.centres.delta=5
+- msnn.method=euler
+fraction: 1.0
+data_ranges: null
