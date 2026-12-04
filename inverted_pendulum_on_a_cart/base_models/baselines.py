@@ -222,7 +222,7 @@ def validate(model, params, w):
 # ---------------------------------------------------------------- plots
 def plot_physics(phi, M, dV, label):
     """The pendulum equation a model learned, at rest (qd = 0) with the cart at x = 0, against the angle phi.
-    M(q) qdd + dV/dq(q) = tau gives omega_dot = -dV/dphi / M22 - M21 / M22 * v_dot, which the PNM writes
+    M(q) qdd + dV/dq(q) = tau gives omega_dot = -dV/dphi / M22 - M21 / M22 * v_dot, which MSNN-Phys writes
     omega_dot = a*sin(phi) - bc*cos(phi)*v_dot: both terms are plotted, and a and bc fitted by least squares."""
     phi, M, dV = np.asarray(phi), np.asarray(M), np.asarray(dV)
     gravity, coupling = -dV[:, 1] / M[:, 1, 1], M[:, 1, 0] / M[:, 1, 1]

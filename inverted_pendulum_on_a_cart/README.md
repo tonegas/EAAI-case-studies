@@ -9,15 +9,15 @@ on five training splits of the runs, with five seeds per split, and tested on th
 
 | Notebook | Model |
 | --- | --- |
-| `MSNN/ipc_pnm/ipc_pnm.ipynb` | Partially Neuralized Model (PNM) |
-| `MSNN/ipc_pann/ipc_pann.ipynb` | Physics-Augmented Neural Network (PANN) |
-| `MSNN/ipc_lfir/ipc_lfir.ipynb` | Learned FIR Filter Model (LFIR) |
-| `MSNN/ipc_mlp/ipc_mlp.ipynb` | Multi-Layer Perceptron (MLP) |
-| `MSNN/ipc_eql/ipc_eql.ipynb` | Equation Learner (EQL) |
-| `MSNN/ipc_pnm_powell/ipc_pnm_powell.ipynb` | PNM trained with Powell's method |
-| `base_models/DeLaN/ipc_delan.ipynb` | Deep Lagrangian Network (DeLaN) |
-| `base_models/hnn/ipc_hnn.ipynb` | Hamiltonian Neural Network (HNN), in its Dissipative SymODEN form |
-| `base_models/node/ipc_node.ipynb` | Neural ODE (NODE) |
+| `MSNN/MSNN-Phys/MSNN-Phys.ipynb` | Partially Neuralized Model (MSNN-Phys) |
+| `MSNN/MSNN-Res/MSNN-Res.ipynb` | Physics-Augmented Neural Network (MSNN-Res) |
+| `MSNN/MSNN-FIR/MSNN-FIR.ipynb` | Learned FIR Filter Model (MSNN-FIR) |
+| `MSNN/MLP/MLP.ipynb` | Multi-Layer Perceptron (MLP) |
+| `MSNN/MSNN-EQL/MSNN-EQL.ipynb` | Equation Learner (MSNN-EQL) |
+| `MSNN/PBM/PBM.ipynb` | Physics-Based Model (PBM), trained with Powell's method |
+| `base_models/DeLaN/DeLaN.ipynb` | Deep Lagrangian Network (DeLaN) |
+| `base_models/HNN/HNN.ipynb` | Hamiltonian Neural Network (HNN), in its Dissipative SymODEN form |
+| `base_models/NODE/NODE.ipynb` | Neural ODE (NODE) |
 
 The models in `MSNN/` are built with [nnodely](https://github.com/tonegas/nnodely) (Keras 3, JAX backend). The
 baselines in `base_models/` are written in JAX and share their data, training and evaluation code in
@@ -62,8 +62,8 @@ python prepare_dataset.py
 Run each notebook from its own folder, in Jupyter or headless:
 
 ```bash
-cd MSNN/ipc_pnm
-papermill ipc_pnm.ipynb ipc_pnm_run.ipynb --log-output
+cd MSNN/MSNN-Phys
+papermill MSNN-Phys.ipynb MSNN-Phys_run.ipynb --log-output
 ```
 
 A notebook trains a new model for every split, (80, 20), (64, 16), (32, 8), (16, 4) and (8, 2) % of the runs of
@@ -72,9 +72,9 @@ results, `splits.csv`, in `<notebook>_model/`, then plots the predictions and th
 of the largest split.
 
 Training uses the windows of the swing-up, where the pendulum is upright for at most 20% of the steps: first one step
-ahead, then on rollouts of 100 steps. The PANN trains its physics and then its residual network in two more stages.
-`ipc_pnm_powell` trains the PNM through the same two stages with Powell's method (scipy), which uses no gradient,
-instead of Adam.
+ahead, then on rollouts of 100 steps. MSNN-Res trains its physics and then its residual network in two more stages.
+The PBM, the model of MSNN-Phys, is trained through the same two stages with Powell's method (scipy), which uses no
+gradient, instead of Adam.
 
 ## Results
 
@@ -82,7 +82,7 @@ instead of Adam.
 
 - `train`, `val`, `seed`: the split, in % of the runs, and the seed; `train_runs`, `val_runs`: the runs of the split;
 - `epochs_stage<i>`: the epochs of each training stage, which stops early on the validation loss; for
-  `ipc_pnm_powell`, `iterations_stage<i>` and `evaluations_stage<i>`: the iterations of Powell's method and the
+  `PBM`, `iterations_stage<i>` and `evaluations_stage<i>`: the iterations of Powell's method and the
   evaluations of the loss;
 - `val_loss`: the validation loss of the last stage;
 - `test_loss`: the loss on rollouts of 300 steps of the test runs;
